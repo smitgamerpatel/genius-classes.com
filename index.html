@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Genius Classes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f6f8;
+  color:#222;
+}
+
+/* HEADER */
+header{
+  background:#0b3c91;
+  color:#fff;
+  padding:18px;
+  text-align:center;
+  position:relative;
+}
+header h1{margin:0;font-size:26px}
+header p{margin-top:6px;font-size:14px;font-style:italic}
+
+/* HAMBURGER */
+.menu-btn{
+  position:absolute;
+  left:15px;
+  top:18px;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* SIDE MENU */
+#overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:none;
+  z-index:9;
+}
+#menu{
+  position:fixed;
+  top:0;
+  left:0;
+  width:260px;
+  height:100%;
+  background:#fff;
+  transform:translateX(-100%);
+  transition:.3s;
+  z-index:10;
+  box-shadow:2px 0 15px rgba(0,0,0,.25);
+}
+#menu h3{
+  margin:0;
+  background:#0b3c91;
+  color:#fff;
+  padding:18px;
+}
+#menu a{
+  display:block;
+  padding:14px 20px;
+  text-decoration:none;
+  color:#222;
+  border-bottom:1px solid #eee;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  max-width:900px;
+  margin:20px auto;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+.card h2{
+  margin-top:0;
+  color:#0b3c91;
+  border-bottom:1px solid #eee;
+  padding-bottom:6px;
+}
+
+/* GALLERY */
+.gallery{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+}
+.gallery img{
+  height:220px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.gallery::-webkit-scrollbar{height:6px}
+.gallery::-webkit-scrollbar-thumb{
+  background:#ccc;
+  border-radius:10px;
+}
+
+/* FULLSCREEN GALLERY */
+#viewer{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:99;
+}
+#viewer img{
+  max-width:95%;
+  max-height:90%;
+  border-radius:10px;
+}
+#viewer span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:30px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* VIDEO */
+video{
+  width:100%;
+  border-radius:8px;
+}
+
+/* FOOTER */
+footer{
+  background:#0b3c91;
+  color:#fff;
+  text-align:center;
+  padding:12px;
+  font-size:14px;
+  margin-top:30px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .gallery img{height:180px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div id="overlay" onclick="closeMenu()"></div>
+<div id="menu">
+  <h3>Menu</h3>
+  <a href="#home" onclick="closeMenu()">🏠 Home</a>
+  <a href="#gallery" onclick="closeMenu()">🖼️ Gallery</a>
+  <a href="#video" onclick="closeMenu()">🎥 Video</a>
+  <a href="#about" onclick="closeMenu()">ℹ️ About</a>
+  <a href="under.html">📍 Location</a>
+  <a href="admin/login.html">🔐 Admin Login</a>
+</div>
+
+<header id="home">
+  <span class="menu-btn" onclick="openMenu()">☰</span>
+  <h1>GENIUS CLASSES</h1>
+  <p>Come with Confidence, Go with Trust</p>
+</header>
+
+<!-- GALLERY -->
+<div class="card" id="gallery">
+  <h2>Our Classes – Outside View</h2>
+  <div class="gallery">
+    <img src="images/outside-main.jpg" onclick="openImg(this.src)">
+    <img src="images/outside-1.jpg" onclick="openImg(this.src)">
+    <img src="images/outside-2.jpg" onclick="openImg(this.src)">
+  </div>
+</div>
+
+<!-- VIDEO -->
+<div class="card" id="video">
+  <h2>Classroom Video</h2>
+  <video controls playsinline>
+    <source src="videos/v1.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- ABOUT -->
+<div class="card" id="about">
+  <h2>About Genius Classes</h2>
+  <p>
+    Genius Classes is a trusted tuition centre in Vavol, Gandhinagar,
+    providing quality education for students from Standard 1 to 12
+    (CBSE & GSEB | English & Gujarati Medium).
+  </p>
+</div>
+
+<!-- WEEKLY TESTS -->
+<div class="card">
+  <h2>Weekly Tests & Evaluation</h2>
+  <ul>
+    <li>Weekly tests for all standards</li>
+    <li>Chapter-wise assessments</li>
+    <li>Regular doubt discussion</li>
+    <li>Progress tracking for parents</li>
+  </ul>
+</div>
+
+<!-- PARENTS -->
+<div class="card">
+  <h2>Monthly Parents Meeting</h2>
+  <ul>
+    <li>Monthly parent–teacher meetings</li>
+    <li>Discussion on student performance</li>
+    <li>Individual guidance</li>
+    <li>Strong communication with parents</li>
+  </ul>
+</div>
+
+<!-- CLASSES -->
+<div class="card">
+  <h2>Classes & Boards</h2>
+  <ul>
+    <li>Standard 1 to 12</li>
+    <li>CBSE Board</li>
+    <li>GSEB Board</li>
+    <li>English & Gujarati Medium</li>
+  </ul>
+</div>
+
+<footer>
+  © 2026 Genius Classes – Gandhinagar<br>
+  Developed by <strong>Smit Patel</strong>
+</footer>
+
+<!-- FULLSCREEN VIEWER -->
+<div id="viewer">
+  <span onclick="closeImg()">✕</span>
+  <img id="viewImg">
+</div>
+
+<script>
+let imgs=[], index=0, startX=0;
+
+function openMenu(){
+  menu.style.transform="translateX(0)";
+  overlay.style.display="block";
+}
+function closeMenu(){
+  menu.style.transform="translateX(-100%)";
+  overlay.style.display="none";
+}
+
+function openImg(src){
+  imgs=[...document.querySelectorAll(".gallery img")].map(i=>i.src);
+  index=imgs.indexOf(src);
+  viewImg.src=src;
+  viewer.style.display="flex";
+}
+function closeImg(){
+  viewer.style.display="none";
+}
+
+viewer.addEventListener("touchstart",e=>{
+  startX=e.touches[0].clientX;
+});
+viewer.addEventListener("touchend",e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(startX-endX>50) next();
+  if(endX-startX>50) prev();
+});
+function next(){
+  index=(index+1)%imgs.length;
+  viewImg.src=imgs[index];
+}
+function prev(){
+  index=(index-1+imgs.length)%imgs.length;
+  viewImg.src=imgs[index];
+}
+</script>
+
+</body>
+</html>

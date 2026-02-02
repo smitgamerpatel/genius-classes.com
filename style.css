@@ -1,0 +1,44 @@
+body{
+  font-family:Arial;
+  background:#f4f6f8;
+}
+
+.center{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.login-box{
+  background:#fff;
+  padding:25px;
+  width:280px;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  text-align:center;
+}
+
+.login-box input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:#0b3c91;
+  color:white;
+  border:none;
+  border-radius:6px;
+}
+
+.animate{
+  animation:pop .6s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
